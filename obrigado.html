@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pedido Confirmado — Havan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Inter',sans-serif;background:#EEEEEE;color:#111;min-height:100vh;display:flex;flex-direction:column;}
+.header{background:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.header img{height:50px;width:auto;}
+.container{max-width:480px;margin:0 auto;padding:40px 16px 60px;text-align:center;width:100%;flex:1;display:flex;flex-direction:column;}
+
+.confetti-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+.check-circle{width:90px;height:90px;background:linear-gradient(135deg,#00D26A,#00a853);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 0 0 14px rgba(0,210,106,0.12),0 0 0 28px rgba(0,210,106,0.06);animation:pop .6s ease-out;position:relative;z-index:1;}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.check-circle i{font-size:40px;color:#fff;}
+
+.main-title{font-size:28px;font-weight:900;margin-bottom:10px;position:relative;z-index:1;}
+.main-title span{color:#00A650;}
+.main-sub{font-size:15px;color:#555;line-height:1.6;margin-bottom:28px;position:relative;z-index:1;}
+
+.steps-card{background:#fff;border:1px solid #e0e0e0;border-radius:16px;padding:22px;margin-bottom:20px;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,0.07);position:relative;z-index:1;}
+.steps-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#999;margin-bottom:16px;}
+.step-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.step-row:last-child{margin-bottom:0;}
+.step-num{width:36px;height:36px;background:#00A650;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0;}
+.step-info{padding-top:2px;}
+.step-info strong{display:block;font-size:14px;margin-bottom:2px;color:#111;}
+.step-info span{font-size:13px;color:#666;}
+
+.wpp-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;text-decoration:none;margin-bottom:12px;box-shadow:0 6px 20px rgba(37,211,102,0.3);position:relative;z-index:1;}
+.wpp-btn:active{transform:scale(0.97);}
+
+footer{text-align:center;padding:20px;color:#bbb;font-size:11px;position:relative;z-index:1;margin-top:auto;}
+
+@media(max-width:480px){
+  .header{padding:16px 20px;}
+  .header img{height:44px;}
+  .container{padding:24px 14px 40px;}
+  .check-circle{width:70px;height:70px;box-shadow:0 0 0 12px rgba(0,210,106,0.12),0 0 0 24px rgba(0,210,106,0.06);}
+  .check-circle i{font-size:32px;}
+  .main-title{font-size:22px;}
+  .steps-card{padding:16px;margin-bottom:16px;}
+  .steps-title{font-size:11px;}
+  .step-row{gap:10px;margin-bottom:12px;}
+  .step-num{width:30px;height:30px;font-size:12px;}
+  .step-info strong{font-size:13px;}
+  .step-info span{font-size:12px;}
+  .wpp-btn{padding:16px;font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<header class="header">
+  <img src="images/havan-logo.webp" alt="Havan">
+</header>
+
+<div class="container">
+  <div class="check-circle"><i class="fas fa-check"></i></div>
+
+  <h1 class="main-title">Tudo <span>confirmado!</span></h1>
+  <p class="main-sub">Seu pedido foi processado com sucesso. Veja os próximos passos abaixo.</p>
+
+  <div class="steps-card">
+    <div class="steps-title">O que acontece agora</div>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-info">
+        <strong>Você receberá um WhatsApp</strong>
+        <span>Sua gerente Roberta vai entrar em contato em até 30 minutos com os dados do seu cartão virtual.</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-info">
+        <strong>Cartão virtual liberado</strong>
+        <span>Número completo, CVV e validade para você comprar em qualquer site hoje mesmo.</span>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-info">
+        <strong>Cartão físico a caminho</strong>
+        <span>Enviado pelo método escolhido para o endereço informado.</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="wpp-btn" href="https://wa.me/5511999999999?text=Olá%20Roberta!%20Acabei%20de%20finalizar%20meu%20cadastro%20do%20Cartão%20Havan%20e%20aguardo%20meu%20cartão%20virtual." target="_blank">
+    <i class="fab fa-whatsapp" style="font-size:24px;"></i>
+    Falar com a Gerente agora
+  </a>
+</div>
+
+<footer>© 2026 Positivo Br. · CNPJ: 10.573.521/0001-91</footer>
+
+<script>
+function lancarConfete(){
+  const w=document.getElementById('confettiWrap');
+  const cores=['#00A650','#0C3BDD','#FFD700','#ef4444','#fff'];
+  for(let i=0;i<80;i++){
+    const c=document.createElement('div');
+    const size=Math.random()*10+5;
+    c.style.cssText=`position:absolute;width:${size}px;height:${size}px;background:${cores[Math.floor(Math.random()*cores.length)]};left:${Math.random()*100}%;top:-20px;border-radius:${Math.random()>.5?'50%':'2px'};animation:fall ${2+Math.random()*3}s linear ${Math.random()*2}s forwards;opacity:0.9;`;
+    w.appendChild(c);
+  }
+  const style=document.createElement('style');
+  style.textContent=`@keyframes fall{to{transform:translateY(110vh) rotate(${360+Math.random()*720}deg);opacity:0;}}`;
+  document.head.appendChild(style);
+}
+lancarConfete();
+</script>
+</body>
+</html>

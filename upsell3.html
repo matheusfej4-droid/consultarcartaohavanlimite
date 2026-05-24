@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Cartão Black — Você Foi Escolhido — Havan</title>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','903621519374550');
+fbq('init','2171491290334081');
+fbq('track','PageView');
+</script>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Inter',sans-serif;background:#EEEEEE;color:#111;min-height:100vh;}
+.urgency-topbar{background:#0C3BDD;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;color:#fff;}
+.urgency-topbar span{background:#fff;color:#dc2626;font-size:16px;font-weight:900;padding:2px 12px;border-radius:6px;font-variant-numeric:tabular-nums;min-width:70px;display:inline-block;}
+
+.header{background:#fff;border-bottom:3px solid #0C3BDD;padding:14px 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.header img{height:52px;width:auto;}
+.exclusive-bar{background:linear-gradient(90deg,#111,#222);border-bottom:3px solid #0C3BDD;padding:11px 20px;text-align:center;font-size:13px;font-weight:900;color:#FFD700;letter-spacing:1px;text-transform:uppercase;}
+.container{max-width:480px;margin:0 auto;padding:24px 16px 60px;}
+
+.selected-badge{background:#fff;border:2px solid #FFD700;border-radius:14px;padding:14px 16px;margin-bottom:20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 10px rgba(255,215,0,0.18);animation:fadeInUp 0.4s ease-out;}
+.sb-icon{width:48px;height:48px;background:linear-gradient(135deg,#FFD700,#FFA500);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.sb-text strong{display:block;font-size:14px;font-weight:900;color:#00A650;margin-bottom:2px;}
+.sb-text span{font-size:12px;color:#555;line-height:1.4;}
+
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.10);margin-bottom:16px;overflow:hidden;animation:fadeInUp 0.6s ease-out;}
+.card-offer-header{background:linear-gradient(135deg,#111,#222);padding:20px;text-align:center;position:relative;overflow:hidden;border-bottom:3px solid #0C3BDD;}
+.card-offer-header::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:40px;background:rgba(255,215,0,0.06);transform:rotate(-20deg);animation:shimmer 3s ease-in-out infinite;}
+@keyframes shimmer{0%{top:-50%}100%{top:150%}}
+.offer-tag{display:inline-block;background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.4);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:800;color:#FFD700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.offer-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:4px;}
+.offer-sub{font-size:13px;color:rgba(255,255,255,0.7);}
+
+.card-body{padding:20px;}
+
+/* BLACK CARD VISUAL — mesma estrutura do index, cores black */
+.black-card{background:linear-gradient(145deg,#1a1a1a 0%,#111 40%,#0a0a0a 70%,#000 100%);border-radius:14px;padding:22px 20px;box-shadow:0 24px 48px rgba(0,0,0,0.5),0 0 0 1px rgba(255,215,0,0.3),inset 0 1px 0 rgba(255,255,255,0.1);position:relative;overflow:hidden;margin-bottom:16px;aspect-ratio:1.586/1;display:flex;flex-direction:column;justify-content:space-between;width:100%;max-width:360px;margin-left:auto;margin-right:auto;}
+.black-card::before{content:'';position:absolute;top:-40%;right:-20%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);border-radius:50%;z-index:0;}
+.black-card::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.12) 50%,transparent 60%);animation:shimmerCard 3s ease-in-out 2s infinite;z-index:1;}
+.bc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+.bc-top img{height:24px;filter:brightness(10);}
+.bc-badge{font-size:12px;font-weight:900;color:#FFD700;letter-spacing:3px;text-shadow:0 1px 4px rgba(255,215,0,0.3);}
+.bc-chip{width:42px;height:32px;background:linear-gradient(145deg,#e8c547,#c9a030,#e8c547);border-radius:6px;position:relative;overflow:hidden;box-shadow:inset 0 1px 2px rgba(255,255,255,0.5),inset 0 -1px 1px rgba(0,0,0,0.1),0 2px 4px rgba(0,0,0,0.15);z-index:2;}
+.bc-chip::before{content:'';position:absolute;left:30%;top:0;bottom:0;width:40%;border-left:1.5px solid rgba(255,255,255,0.08);border-right:1.5px solid rgba(255,255,255,0.08);}
+.bc-chip::after{content:'';position:absolute;top:35%;left:0;right:0;height:30%;border-top:1.5px solid rgba(255,255,255,0.08);border-bottom:1.5px solid rgba(255,255,255,0.08);}
+.bc-number{font-size:18px;font-weight:500;letter-spacing:3.5px;color:rgba(255,255,255,0.75);font-family:'Courier New',Courier,monospace;text-shadow:0 1px 0 rgba(0,0,0,0.5);position:relative;z-index:2;}
+.bc-bottom{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;}
+.bc-holder{display:flex;flex-direction:column;}
+.bc-label{font-size:7px;color:rgba(255,215,0,0.5);margin-bottom:3px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;}
+.bc-name{font-size:13px;font-weight:600;letter-spacing:1px;color:#FFD700;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bc-visa{font-size:22px;font-weight:900;color:rgba(255,255,255,0.6);letter-spacing:1px;font-style:italic;text-shadow:0 1px 2px rgba(0,0,0,0.5);}
+.bc-badge-star{font-size:10px;font-weight:900;color:#FFD700;border:1px solid rgba(255,215,0,0.4);border-radius:6px;padding:3px 8px;position:relative;z-index:2;background:rgba(255,215,0,0.08);}
+
+.spots-row{display:flex;align-items:center;gap:8px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;margin-bottom:16px;}
+.spot-dot{width:8px;height:8px;background:#FFD700;border-radius:50%;flex-shrink:0;animation:blink 1s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.spot-text{font-size:13px;color:#78350f;font-weight:700;}
+.spot-text strong{color:#b45309;}
+
+.benefits{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.benefit{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#f8f9ff;border:1px solid #dde3ff;border-radius:12px;animation:fadeInUp 0.5s ease-out both;}
+.benefit:nth-child(1){animation-delay:0.1s;}
+.benefit:nth-child(2){animation-delay:0.2s;}
+.benefit:nth-child(3){animation-delay:0.3s;}
+.benefit:nth-child(4){animation-delay:0.4s;}
+.benefit:nth-child(5){animation-delay:0.5s;}
+.benefit:nth-child(6){animation-delay:0.6s;}
+.benefit-icon{width:38px;height:38px;background:#0C3BDD;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.benefit-text{font-size:13px;font-weight:600;color:#333;line-height:1.4;}
+.benefit-text strong{color:#00A650;}
+
+.price-section{text-align:center;padding:18px 0 10px;}
+.price-old{font-size:15px;color:#999;text-decoration:line-through;margin-bottom:4px;}
+.price-new{font-size:46px;font-weight:900;color:#00A650;line-height:1;margin-bottom:4px;}
+.price-sub{font-size:12px;color:#777;}
+
+.cta-btn{width:100%;padding:18px;background:#00A650;border:none;border-radius:10px;font-size:17px;font-weight:900;color:#fff;cursor:pointer;text-transform:uppercase;animation:pulse 2s ease-in-out infinite;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px;}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(0,166,80,0.4)}50%{box-shadow:0 8px 32px rgba(0,166,80,0.7)}}
+.cta-btn:active{transform:scale(0.97);}
+
+.reject-btn{display:block;width:100%;padding:16px 20px;background:#fff;border:2px solid #e53935;border-radius:10px;color:#e53935;font-size:15px;font-weight:700;cursor:pointer;text-align:center;transition:all 0.2s;font-family:inherit;margin-top:12px;box-shadow:0 2px 8px rgba(229,57,53,0.15);}
+.reject-btn:hover{border-color:#c62828;color:#c62828;background:#fff5f5;}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:400px){
+  .black-card{max-width:300px;padding:18px 16px;}
+  .bc-number{font-size:15px;letter-spacing:2px;}
+  .bc-name{font-size:11px;letter-spacing:0.5px;max-width:110px;}
+  .bc-chip{width:36px;height:28px;}
+  .bc-badge-star{font-size:9px;padding:2px 6px;}
+  .price-new{font-size:38px;}
+  .cta-btn{font-size:15px;padding:16px;}
+}
+
+/* PIX MODAL */
+.pix-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;align-items:flex-end;justify-content:center;}
+.pix-overlay.open{display:flex;}
+.pix-sheet{background:#fff;border-radius:24px 24px 0 0;padding:28px 24px 44px;width:100%;max-width:480px;box-shadow:0 -8px 40px rgba(0,0,0,0.18);}
+.pix-sheet-title{font-size:18px;font-weight:900;color:#111;margin-bottom:4px;text-align:center;}
+.pix-sheet-sub{font-size:13px;color:#777;text-align:center;margin-bottom:16px;}
+.pix-steps{display:flex;justify-content:center;gap:6px;margin-bottom:18px;}
+.pix-step{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#00A650;}
+.pix-step-num{width:20px;height:20px;background:#00A650;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;}
+.pix-step-sep{color:#ccc;font-size:14px;}
+.pix-amount{font-size:36px;font-weight:900;color:#00A650;text-align:center;margin-bottom:16px;}
+.qr-wrap{text-align:center;margin-bottom:14px;}
+.qr-wrap img{width:160px;height:160px;border-radius:12px;border:4px solid #f0f0f0;}
+.pix-code-preview{font-size:10px;color:#bbb;text-align:center;word-break:break-all;margin-bottom:14px;}
+.copy-btn{width:100%;padding:15px;background:#00A650;border:none;border-radius:10px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;margin-bottom:10px;}
+.copy-btn:active{opacity:0.85;}
+.pix-timer-pill{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff3cd;border:1px solid #ffc107;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:#856404;}
+.pix-loading{text-align:center;padding:32px 0;color:#555;}
+.spinner{width:36px;height:36px;border:3px solid #e0e0e0;border-top-color:#00A650;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmerCard{0%{left:-100%}100%{left:200%}}
+
+footer{text-align:center;padding:20px;color:#aaa;font-size:11px;}
+</style>
+</head>
+<body>
+<div class="urgency-topbar">
+  ⏰ Oferta fecha em: <span id="countdown">10:00</span>
+</div>
+
+<header class="header">
+  <img src="images/havan-logo.webp" alt="Havan">
+</header>
+
+<div class="container">
+
+  <div class="selected-badge">
+    <div class="sb-icon">👑</div>
+    <div class="sb-text">
+      <strong>Você foi selecionado</strong>
+      <span>Seu perfil foi analisado. Você é um dos poucos aprovados elegíveis ao Black — apenas 1% dos clientes recebem esse convite.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-offer-header">
+      <div class="offer-tag">Upgrade Exclusivo</div>
+      <div class="offer-title">Cartão BLACK Havan</div>
+      <div class="offer-sub">Limite de R$ 20.000 · anuidade zero · só pra quem merece</div>
+    </div>
+    <div class="card-body">
+
+      <div class="black-card">
+        <div class="bc-top">
+          <span style="font-size:18px;font-weight:900;color:#fff;letter-spacing:3px;font-family:'Inter',sans-serif;">HAVAN</span>
+          <div class="bc-badge">BLACK</div>
+        </div>
+        <div class="bc-chip"></div>
+        <div class="bc-number">4532 **** **** ****</div>
+        <div class="bc-bottom">
+          <div class="bc-holder">
+            <div class="bc-label">CRÉDITO</div>
+            <div class="bc-name" id="bc-name">SEU NOME</div>
+          </div>
+          <div class="bc-visa">VISA</div>
+          <div class="bc-badge-star">BLACK ★</div>
+        </div>
+      </div>
+
+      <div class="spots-row">
+        <div class="spot-dot"></div>
+        <div class="spot-text">Apenas <strong id="spots-count">47</strong> convites disponíveis hoje</div>
+      </div>
+
+      <div class="benefits">
+        <div class="benefit">
+          <div class="benefit-icon">💳</div>
+          <div class="benefit-text"><strong>Limite de R$ 20.000</strong> — o maior disponível na plataforma Black</div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">⬛</div>
+          <div class="benefit-text">Cartão Black <strong>no lugar do padrão</strong> — visual que impressiona onde for</div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">♾️</div>
+          <div class="benefit-text"><strong>Anuidade zero para sempre</strong> — nunca paga nada anualmente</div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🎯</div>
+          <div class="benefit-text"><strong>Prioridade máxima no atendimento</strong> — fila exclusiva Black</div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">💎</div>
+          <div class="benefit-text"><strong>Status que abre portas</strong> — estabelecimentos reconhecem o Black</div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">🔒</div>
+          <div class="benefit-text">Proteção antifraude <strong>reforçada</strong> — camada extra de segurança 24h</div>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="price-old">De R$ 97,00</div>
+        <div class="price-new">R$ 27,00</div>
+        <div class="price-sub">taxa única de upgrade · anuidade zero para sempre</div>
+      </div>
+
+      <button class="cta-btn" id="btnPagar">
+        <i class="fas fa-crown"></i> SIM! QUERO MEU CARTÃO BLACK
+      </button>
+      <button class="reject-btn" onclick="irProximo()">Não quero, seguir com cartão padrão →</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2026 Positivo Br. · CNPJ: 10.573.521/0001-91</footer>
+
+<div class="pix-overlay" id="pixOverlay">
+  <div class="pix-sheet">
+    <div id="pixLoading" class="pix-loading"><div class="spinner"></div>Gerando seu PIX...</div>
+    <div id="pixContent" style="display:none;">
+      <div class="pix-sheet-title">Pague via PIX</div>
+      <div class="pix-sheet-sub">Rápido, seguro e sem taxas</div>
+      <div class="pix-steps">
+        <div class="pix-step"><div class="pix-step-num">1</div> Copie</div>
+        <div class="pix-step-sep">›</div>
+        <div class="pix-step"><div class="pix-step-num">2</div> Cole no banco</div>
+        <div class="pix-step-sep">›</div>
+        <div class="pix-step"><div class="pix-step-num">3</div> Pronto!</div>
+      </div>
+      <div class="pix-amount">R$ 27,00</div>
+      <div class="qr-wrap"><img id="pixQr" src="" alt="QR Code"></div>
+      <div class="pix-code-preview" id="pixPreview"></div>
+      <button class="copy-btn" onclick="copiar()"><i class="fas fa-copy"></i> Copiar código PIX</button>
+      <div class="pix-timer-pill"><i class="fas fa-clock"></i> Expira em: <span id="pixTimer">15:00</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DUTTYFY_URL='https://www.pagamentos-seguros.app/api-pix/EzVipJEpCCknJfubMi1KR8X4UBeU3qX41lMryonNo4WkPP1noYeE3xtgmWYsKoXIt9-XRrhqwuP7N63V1sP47A';
+const nome=localStorage.getItem('site.nome')||'TITULAR';
+document.getElementById('bc-name').textContent=nome.toUpperCase().split(' ').slice(0,2).join(' ');
+
+let spots=47+Math.floor(Math.random()*8);
+document.getElementById('spots-count').textContent=spots;
+setInterval(()=>{if(spots>1){spots--;document.getElementById('spots-count').textContent=spots;}},28000);
+
+let _tx=null,_poll=null,_pt=null,_code='',_notifInterval=null;
+
+function showPixNotif(){
+  const timer=document.getElementById('pixTimer');
+  if(!timer||!document.getElementById('pixOverlay').classList.contains('open')) return;
+  const timeText=timer.textContent;
+  const pix=document.getElementById('pixOverlay');
+  if(!pix.querySelector('.pix-notif-toast')){
+    const toast=document.createElement('div');
+    toast.className='pix-notif-toast';
+    toast.innerHTML='<i class="fas fa-hourglass-half"></i> PIX expira em '+timeText;
+    toast.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#ff6b6b;color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:10000;box-shadow:0 4px 12px rgba(0,0,0,0.2);display:flex;align-items:center;gap:8px;animation:slideUp 0.3s ease;';
+    document.body.appendChild(toast);
+    setTimeout(()=>toast.remove(),3000);
+  }
+}
+
+document.getElementById('btnPagar').addEventListener('click',async()=>{
+  const btn=document.getElementById('btnPagar');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Gerando PIX...';btn.disabled=true;
+  const cpf=(localStorage.getItem('site.cpf')||'').replace(/\D/g,'').slice(0,11);
+  const wpp=localStorage.getItem('site.whatsapp')||'11999999999';
+  const emailSalvo=localStorage.getItem('site.email')||'';
+  const email=(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailSalvo))?emailSalvo:(cpf?cpf+'@havan.com.br':'cliente@havan.com.br');
+  document.getElementById('pixOverlay').classList.add('open');
+  document.getElementById('pixLoading').style.display='block';
+  document.getElementById('pixContent').style.display='none';
+  try{
+    const r=await fetch(DUTTYFY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:2700,description:'Upgrade Cartao Black Havan',customer:{name:nome,document:cpf,email:email,phone:wpp.replace(/^0/,'')},item:{title:'Upgrade Cartao Black Havan',price:2700,quantity:1},paymentMethod:'PIX',utm:''})});
+    const d=await r.json();
+    _tx=d.transactionId;_code=d.pixCode;
+    document.getElementById('pixQr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(_code);
+    document.getElementById('pixPreview').textContent=_code.slice(0,42)+'...';
+    document.getElementById('pixLoading').style.display='none';
+    document.getElementById('pixContent').style.display='block';
+    _poll=setInterval(async()=>{try{const r2=await fetch(DUTTYFY_URL+'?transactionId='+encodeURIComponent(_tx));const d2=await r2.json();if(d2.status==='COMPLETED'){clearInterval(_poll);clearInterval(_pt);if(_notifInterval)clearInterval(_notifInterval);if(typeof fbq!=='undefined')fbq('track','Purchase',{value:27.00,currency:'BRL',content_name:'Upsell 3 - Cartao Black'});fetch('https://api.utmify.com.br/api-credentials/orders',{method:'POST',headers:{'Content-Type':'application/json','x-api-token':'ZVtKYDuNjBD6q43VvMDrpLUFWynwKJ9Uq5GS'},body:JSON.stringify({orderId:_tx,platform:'other',paymentMethod:'pix',status:'paid',value:27.00,currency:'BRL'})}).catch(()=>{});window.location.href='obrigado.html';}}catch(_){}},15000);
+    let ps=15*60;const pe=document.getElementById('pixTimer');
+    _pt=setInterval(()=>{if(ps<=0){clearInterval(_pt);return;}ps--;pe.textContent=String(Math.floor(ps/60)).padStart(2,'0')+':'+String(ps%60).padStart(2,'0');},1000);
+    _notifInterval=setInterval(showPixNotif,15000);showPixNotif();
+  }catch(e){btn.innerHTML='<i class="fas fa-crown"></i> SIM! QUERO MEU CARTÃO BLACK';btn.disabled=false;document.getElementById('pixOverlay').classList.remove('open');alert('Erro ao gerar PIX. Tente novamente.');}
+});
+
+function copiar(){navigator.clipboard.writeText(_code).then(()=>{const b=document.querySelector('.copy-btn');b.innerHTML='<i class="fas fa-check"></i> Copiado!';setTimeout(()=>b.innerHTML='<i class="fas fa-copy"></i> Copiar código PIX',2500);});}
+function irProximo(){window.location.href='obrigado.html';}
+</script>
+</body>
+</html>

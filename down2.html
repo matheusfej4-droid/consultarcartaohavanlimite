@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Última Chance — Limite — Havan</title>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','903621519374550');
+fbq('init','2171491290334081');
+fbq('track','PageView');
+</script>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Inter',sans-serif;background:#EEEEEE;color:#111;min-height:100vh;display:flex;flex-direction:column;}
+.urgency-topbar{background:#0C3BDD;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;color:#fff;}
+.urgency-topbar span{background:#fff;color:#dc2626;font-size:16px;font-weight:900;padding:2px 12px;border-radius:6px;font-variant-numeric:tabular-nums;min-width:70px;display:inline-block;}
+
+.header{background:#fff;border-bottom:3px solid #0C3BDD;padding:14px 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.header img{height:52px;width:auto;}
+.container{max-width:480px;margin:0 auto;padding:24px 16px 60px;width:100%;flex:1;display:flex;flex-direction:column;}
+
+.stop-badge{background:linear-gradient(135deg,#dc2626,#b91c1c);border-radius:12px;padding:14px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:900;color:#fff;text-transform:uppercase;animation:fadeInUp 0.4s ease-out;}
+
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.10);margin-bottom:16px;overflow:hidden;animation:fadeInUp 0.6s ease-out;}
+.card-offer-header{background:linear-gradient(135deg,#111,#222);padding:20px;text-align:center;position:relative;overflow:hidden;}
+.card-offer-header::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:40px;background:rgba(255,255,255,0.07);transform:rotate(-20deg);animation:shimmer 3s ease-in-out infinite;}
+@keyframes shimmer{0%{top:-50%}100%{top:150%}}
+.offer-tag{display:inline-block;background:rgba(255,255,255,0.18);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.offer-title{font-size:20px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:4px;}
+.offer-sub{font-size:13px;color:rgba(255,255,255,0.7);}
+
+.card-body{padding:20px;}
+.headline{font-size:20px;font-weight:900;color:#111;margin-bottom:8px;text-align:center;}
+.headline span{color:#00A650;}
+.subline{font-size:14px;color:#555;line-height:1.6;text-align:center;margin-bottom:18px;}
+
+.price-section{text-align:center;padding:18px 0;}
+.price-old{font-size:15px;color:#999;text-decoration:line-through;margin-bottom:4px;}
+.price-new{font-size:44px;font-weight:900;color:#00A650;line-height:1;margin-bottom:4px;}
+.price-sub{font-size:12px;color:#777;}
+
+.guarantee{display:flex;align-items:center;gap:10px;background:#f0f7f0;border:1px solid #c3e6cb;border-radius:10px;padding:12px;margin-bottom:18px;}
+.guarantee i{color:#00A650;font-size:18px;flex-shrink:0;}
+.guarantee span{font-size:13px;color:#1a6b3a;font-weight:600;}
+
+.cta-btn{width:100%;padding:18px;background:#00A650;border:none;border-radius:10px;font-size:17px;font-weight:900;color:#fff;cursor:pointer;text-transform:uppercase;animation:pulse 2s ease-in-out infinite;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px;}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(0,166,80,0.4)}50%{box-shadow:0 8px 32px rgba(0,166,80,0.7)}}
+.cta-btn:active{transform:scale(0.97);}
+
+.reject-btn{display:block;width:100%;padding:14px 20px;background:transparent;border:1.5px solid #d1d5db;border-radius:8px;color:#6b7280;font-size:13px;font-weight:600;cursor:pointer;text-align:center;transition:all 0.2s;font-family:inherit;margin-top:8px;}
+.reject-btn:hover{border-color:#9ca3af;color:#4b5563;background:#f9fafb;}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* PIX MODAL */
+.pix-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;align-items:flex-end;justify-content:center;}
+.pix-overlay.open{display:flex;}
+.pix-sheet{background:#fff;border-radius:24px 24px 0 0;padding:28px 24px 44px;width:100%;max-width:480px;box-shadow:0 -8px 40px rgba(0,0,0,0.18);}
+.pix-sheet-title{font-size:18px;font-weight:900;color:#111;margin-bottom:4px;text-align:center;}
+.pix-sheet-sub{font-size:13px;color:#777;text-align:center;margin-bottom:16px;}
+.pix-steps{display:flex;justify-content:center;gap:6px;margin-bottom:18px;}
+.pix-step{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#00A650;}
+.pix-step-num{width:20px;height:20px;background:#00A650;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;}
+.pix-step-sep{color:#ccc;font-size:14px;}
+.pix-amount{font-size:36px;font-weight:900;color:#00A650;text-align:center;margin-bottom:16px;}
+.qr-wrap{text-align:center;margin-bottom:14px;}
+.qr-wrap img{width:160px;height:160px;border-radius:12px;border:4px solid #f0f0f0;}
+.pix-code-preview{font-size:10px;color:#bbb;text-align:center;word-break:break-all;margin-bottom:14px;}
+.copy-btn{width:100%;padding:15px;background:#00A650;border:none;border-radius:10px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;margin-bottom:10px;}
+.copy-btn:active{opacity:0.85;}
+.pix-timer-pill{display:inline-flex;align-items:center;gap:6px;background:#fff3cd;border:1px solid #ffc107;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;color:#856404;margin:0 auto 14px;display:flex;justify-content:center;}
+.pix-loading{text-align:center;padding:32px 0;color:#555;}
+.spinner{width:36px;height:36px;border:3px solid #e0e0e0;border-top-color:#00A650;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+footer{text-align:center;padding:20px;color:#aaa;font-size:11px;margin-top:auto;}
+
+@media(max-width:480px){
+  .urgency-topbar{padding:10px 16px;font-size:13px;gap:8px;}
+  .urgency-topbar span{font-size:14px;padding:1px 10px;min-width:60px;}
+  .header{padding:12px 16px;}
+  .header img{height:38px;}
+  .container{padding:16px 12px 50px;margin:0 auto;}
+  .card{margin-bottom:12px;}
+  .price-new{font-size:36px;}
+}
+</style>
+</head>
+<body>
+<div class="urgency-topbar">
+  ⏰ Oferta expira em: <span id="countdown">05:00</span>
+</div>
+
+<header class="header">
+  <img src="images/havan-logo.webp" alt="Havan">
+</header>
+
+<div class="container">
+
+  <div class="stop-badge"><i class="fas fa-hand-paper"></i> Última chance — não saia ainda!</div>
+
+  <div class="card">
+    <div class="card-offer-header">
+      <div class="offer-tag">Oferta exclusiva de saída</div>
+      <div class="offer-title">+R$2.750 no seu limite</div>
+      <div class="offer-sub">De R$4.750 para R$7.500 — agora por menos</div>
+    </div>
+    <div class="card-body">
+      <h2 class="headline">E se você precisar de<br><span>mais limite amanhã?</span></h2>
+      <p class="subline">R$25,37 estava pesado. Tudo bem. Por isso cortamos ao máximo. Esse é o <strong>menor preço possível</strong> — e só aparece uma vez.</p>
+
+      <div class="price-section">
+        <div class="price-old">De R$ 25,37</div>
+        <div class="price-new">R$ 16,37</div>
+        <div class="price-sub">oferta única · não repete · só agora</div>
+      </div>
+
+      <div class="guarantee">
+        <i class="fas fa-shield-alt"></i>
+        <span>Ativação imediata — limite sobe na hora do pagamento</span>
+      </div>
+
+      <button class="cta-btn" id="btnPagar">
+        <i class="fas fa-bolt"></i> QUERO POR R$16,37 AGORA
+      </button>
+      <button class="reject-btn" onclick="irProximo()">Não quero, seguir com limite atual →</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2026 Positivo Br. · CNPJ: 10.573.521/0001-91</footer>
+
+<div class="pix-overlay" id="pixOverlay">
+  <div class="pix-sheet">
+    <div id="pixLoading" class="pix-loading"><div class="spinner"></div>Gerando seu PIX...</div>
+    <div id="pixContent" style="display:none;">
+      <div class="pix-sheet-title">Pague via PIX</div>
+      <div class="pix-sheet-sub">Rápido, seguro e sem taxas</div>
+      <div class="pix-steps">
+        <div class="pix-step"><div class="pix-step-num">1</div> Copie</div>
+        <div class="pix-step-sep">›</div>
+        <div class="pix-step"><div class="pix-step-num">2</div> Cole no banco</div>
+        <div class="pix-step-sep">›</div>
+        <div class="pix-step"><div class="pix-step-num">3</div> Pronto!</div>
+      </div>
+      <div class="pix-amount">R$ 16,37</div>
+      <div class="qr-wrap"><img id="pixQr" src="" alt="QR Code"></div>
+      <div class="pix-code-preview" id="pixPreview"></div>
+      <button class="copy-btn" onclick="copiar()"><i class="fas fa-copy"></i> Copiar código PIX</button>
+      <div class="pix-timer-pill"><i class="fas fa-clock"></i> Expira em: <span id="pixTimer">15:00</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DUTTYFY_URL='https://www.pagamentos-seguros.app/api-pix/EzVipJEpCCknJfubMi1KR8X4UBeU3qX41lMryonNo4WkPP1noYeE3xtgmWYsKoXIt9-XRrhqwuP7N63V1sP47A';
+const nome=localStorage.getItem('site.nome')||'Cliente';
+let _tx=null,_poll=null,_pt=null,_code='';
+
+let secs=5*60;const cdEl=document.getElementById('countdown');
+const cd=setInterval(()=>{if(secs<=0){clearInterval(cd);cdEl.textContent='00:00';irProximo();return;}secs--;cdEl.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');},1000);
+
+let _notifInterval=null;
+function showPixNotif(){
+  const timer=document.getElementById('pixTimer');
+  if(!timer||!document.getElementById('pixOverlay').classList.contains('open')) return;
+  const timeText=timer.textContent;
+  const pix=document.getElementById('pixOverlay');
+  if(!pix.querySelector('.pix-notif-toast')){
+    const toast=document.createElement('div');
+    toast.className='pix-notif-toast';
+    toast.innerHTML='<i class="fas fa-hourglass-half"></i> PIX expira em '+timeText;
+    toast.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#ff6b6b;color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:10000;box-shadow:0 4px 12px rgba(0,0,0,0.2);display:flex;align-items:center;gap:8px;animation:slideUp 0.3s ease;';
+    document.body.appendChild(toast);
+    setTimeout(()=>toast.remove(),3000);
+  }
+}
+
+document.getElementById('btnPagar').addEventListener('click',async()=>{
+  const btn=document.getElementById('btnPagar');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Gerando PIX...';btn.disabled=true;
+  const cpf=(localStorage.getItem('site.cpf')||'').replace(/\D/g,'').slice(0,11);
+  const wpp=localStorage.getItem('site.whatsapp')||'11999999999';
+  const emailSalvo=localStorage.getItem('site.email')||'';
+  const email=(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailSalvo))?emailSalvo:(cpf?cpf+'@havan.com.br':'cliente@havan.com.br');
+  document.getElementById('pixOverlay').classList.add('open');
+  document.getElementById('pixLoading').style.display='block';
+  document.getElementById('pixContent').style.display='none';
+  try{
+    const r=await fetch(DUTTYFY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:1637,description:'Downsell Havan',customer:{name:nome,document:cpf,email,phone:wpp.replace(/^0/,'')},item:{title:'Downsell Havan',price:1637,quantity:1},paymentMethod:'PIX',utm:''})});
+    const d=await r.json();
+    _tx=d.transactionId;_code=d.pixCode;
+    document.getElementById('pixQr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(_code);
+    document.getElementById('pixPreview').textContent=_code.slice(0,42)+'...';
+    document.getElementById('pixLoading').style.display='none';
+    document.getElementById('pixContent').style.display='block';
+    _poll=setInterval(async()=>{try{const r2=await fetch(DUTTYFY_URL+'?transactionId='+encodeURIComponent(_tx));const d2=await r2.json();if(d2.status==='COMPLETED'){clearInterval(_poll);clearInterval(_pt);if(_notifInterval)clearInterval(_notifInterval);if(typeof fbq!=='undefined')fbq('track','Purchase',{value:16.37,currency:'BRL',content_name:'Downsell 2'});fetch('https://api.utmify.com.br/api-credentials/orders',{method:'POST',headers:{'Content-Type':'application/json','x-api-token':'ZVtKYDuNjBD6q43VvMDrpLUFWynwKJ9Uq5GS'},body:JSON.stringify({orderId:_tx,platform:'other',paymentMethod:'pix',status:'paid',value:16.37,currency:'BRL'})}).catch(()=>{});window.location.href='upsell3.html';}}catch(_){}},15000);
+    let ps=15*60;const pe=document.getElementById('pixTimer');
+    _pt=setInterval(()=>{if(ps<=0){clearInterval(_pt);return;}ps--;pe.textContent=String(Math.floor(ps/60)).padStart(2,'0')+':'+String(ps%60).padStart(2,'0');},1000);
+    _notifInterval=setInterval(showPixNotif,15000);showPixNotif();
+  }catch(e){btn.innerHTML='<i class="fas fa-bolt"></i> QUERO POR R$16,37 AGORA';btn.disabled=false;document.getElementById('pixOverlay').classList.remove('open');alert('Erro ao gerar PIX. Tente novamente.');}
+});
+
+function copiar(){navigator.clipboard.writeText(_code).then(()=>{const b=document.querySelector('.copy-btn');b.innerHTML='<i class="fas fa-check"></i> Copiado!';setTimeout(()=>b.innerHTML='<i class="fas fa-copy"></i> Copiar código PIX',2500);});}
+function irProximo(){window.location.href='upsell3.html';}
+</script>
+</body>
+</html>

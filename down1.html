@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Última Chance — Havan</title>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','903621519374550');
+fbq('init','2171491290334081');
+fbq('track','PageView');
+</script>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f3f4f6;color:#333;line-height:1.5;display:flex;flex-direction:column;}
+
+/* ── Animations ── */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes subtlePulse{
+  0%,100%{box-shadow:0 4px 15px rgba(0,166,80,0.3)}
+  50%{box-shadow:0 8px 28px rgba(0,166,80,0.55)}
+}
+@keyframes shimmer{
+  0%{background-position:-200% center}
+  100%{background-position:200% center}
+}
+@keyframes badgePop{
+  0%{transform:scale(0.6) rotate(-3deg);opacity:0}
+  60%{transform:scale(1.08) rotate(1deg);opacity:1}
+  100%{transform:scale(1) rotate(0deg);opacity:1}
+}
+
+.urgency-topbar{
+  background:linear-gradient(90deg,#0C3BDD 0%,#1a4fe8 50%,#0C3BDD 100%);
+  padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:14px;font-weight:700;color:#fff;
+  animation:fadeIn 0.4s ease;
+}
+.urgency-topbar span{
+  background:#fff;color:#dc2626;font-size:16px;font-weight:900;
+  padding:2px 12px;border-radius:6px;font-variant-numeric:tabular-nums;
+  min-width:70px;display:inline-block;
+}
+
+.site-header{
+  background:#fff;border-bottom:3px solid #0C3BDD;padding:14px 20px;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+.site-header img{height:52px;width:auto;}
+
+.container{
+  max-width:520px;margin:24px auto;padding:0 16px 60px;
+  width:100%;flex:1;display:flex;flex-direction:column;
+}
+
+/* ── Main Card ── */
+.card{
+  background:#fff;border-radius:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  overflow:hidden;margin-bottom:16px;
+  border-left:none;
+  animation:fadeInUp 0.5s ease both;
+}
+
+/* ── Stop Header — softer amber/warning style ── */
+.stop-header{
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  padding:24px 24px 22px;color:#fff;text-align:center;
+  position:relative;overflow:hidden;
+}
+.stop-header::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.stop-icon{
+  font-size:36px;margin-bottom:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,0.2);backdrop-filter:blur(4px);
+}
+.stop-title{font-size:22px;font-weight:800;line-height:1.25;margin-bottom:6px;}
+.stop-sub{font-size:13.5px;color:rgba(255,255,255,0.9);line-height:1.5;max-width:340px;margin:0 auto;}
+
+/* ── Special Offer Badge ── */
+.offer-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#00A650,#16a34a);
+  color:#fff;font-size:11px;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.8px;
+  padding:7px 16px;border-radius:99px;
+  margin:0 auto 18px;
+  box-shadow:0 2px 10px rgba(0,166,80,0.25);
+  animation:badgePop 0.5s ease 0.3s both;
+}
+.offer-badge i{font-size:12px;}
+
+.card-body{padding:24px;}
+
+/* ── Comparison Grid ── */
+.compare-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;
+}
+.cg-card{
+  border-radius:10px;padding:16px 14px;text-align:center;
+  opacity:0;animation:fadeInUp 0.45s ease both;
+}
+.cg-card:nth-child(1){animation-delay:0.2s;}
+.cg-card:nth-child(2){animation-delay:0.35s;}
+.cg-no{background:#fef2f2;border:1.5px solid #fecaca;}
+.cg-yes{background:#f0fdf4;border:1.5px solid #86efac;}
+.cg-title{font-size:12px;font-weight:800;margin-bottom:12px;}
+.cg-no .cg-title{color:#dc2626;}
+.cg-yes .cg-title{color:#16a34a;}
+.cg-item{
+  font-size:12px;color:#555;margin-bottom:8px;line-height:1.4;
+  display:flex;align-items:center;gap:7px;text-align:left;
+}
+.cg-item i{font-size:11px;flex-shrink:0;width:16px;text-align:center;}
+.cg-no .cg-item i{color:#ef4444;}
+.cg-yes .cg-item i{color:#22c55e;}
+
+/* ── Price Section ── */
+.price-section{
+  text-align:center;margin-bottom:20px;padding:20px;
+  background:linear-gradient(135deg,#f8fafc,#f1f5f9);
+  border-radius:12px;border:1px solid #e2e8f0;
+  animation:fadeInUp 0.5s ease 0.45s both;
+}
+.price-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.2px;color:#d97706;margin-bottom:10px;
+}
+.price-row-ds{display:flex;align-items:center;justify-content:center;gap:14px;}
+.pr-old{font-size:18px;color:#94a3b8;text-decoration:line-through;}
+.pr-new{font-size:44px;font-weight:900;color:#00A650;line-height:1;}
+.price-sub{font-size:12px;color:#666;margin-top:8px;}
+
+/* ── CTA Button ── */
+.pay-btn{
+  background:linear-gradient(135deg,#00A650,#00c95e);
+  color:#fff;padding:18px 35px;border-radius:10px;
+  font-size:17px;font-weight:800;border:none;cursor:pointer;
+  width:100%;margin-bottom:12px;
+  transition:all 0.25s ease;
+  box-shadow:0 4px 15px rgba(0,166,80,0.3);
+  position:relative;overflow:hidden;font-family:inherit;
+  animation:subtlePulse 2.8s ease-in-out infinite, fadeInUp 0.5s ease 0.55s both;
+}
+.pay-btn::before{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transition:left 0.6s ease;
+}
+.pay-btn:hover{
+  background:linear-gradient(135deg,#008a42,#00A650);
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(0,166,80,0.45);
+}
+.pay-btn:hover::before{left:100%;}
+.pay-btn:active{transform:translateY(0);box-shadow:0 2px 10px rgba(0,166,80,0.3);}
+
+/* ── Security ── */
+.security-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;color:#00A650;font-size:13px;font-weight:600;margin-bottom:16px;
+}
+
+/* ── Reject / Skip Button — clearly styled secondary ── */
+.reject-btn{
+  display:block;width:100%;padding:14px 20px;
+  background:transparent;border:1.5px solid #d1d5db;
+  border-radius:8px;color:#6b7280;font-size:13px;font-weight:600;
+  cursor:pointer;text-align:center;
+  transition:all 0.2s ease;font-family:inherit;margin-top:4px;
+}
+.reject-btn:hover{
+  border-color:#9ca3af;color:#4b5563;background:#f9fafb;
+}
+.reject-btn:active{
+  background:#f3f4f6;
+}
+
+/* ── PIX Modal ── */
+#pix-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(2,8,23,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px;}
+#pix-overlay.open{display:flex;animation:overlayIn 0.3s ease;}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+#pix-modal{background:#fff;border-radius:26px;width:100%;max-width:355px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.5);animation:slideUp 0.35s cubic-bezier(0.175,0.885,0.32,1.275) both;max-height:92vh;overflow-y:auto;}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pix-spin{to{transform:rotate(360deg)}}
+@keyframes pix-pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+
+/* ── Footer ── */
+footer{text-align:center;padding:20px;background:#fff;margin-top:auto;}
+footer p{color:#999;font-size:12px;margin:2px 0;}
+footer a{color:#0C3BDD;text-decoration:none;}
+
+/* ── Responsive ── */
+@media(max-width:480px){
+  .urgency-topbar{padding:10px 16px;font-size:13px;gap:8px;}
+  .urgency-topbar span{font-size:14px;padding:1px 10px;min-width:60px;}
+  .site-header{padding:12px 16px;}
+  .site-header img{height:38px;}
+  .container{padding:16px 12px 50px;margin:0 auto;}
+  .card{margin-bottom:12px;}
+  .stop-title{font-size:20px;}
+  .stop-icon{width:48px;height:48px;font-size:30px;}
+  .price-row-ds{flex-direction:column;gap:8px;}
+  .pr-old{font-size:16px;}
+  .pr-new{font-size:38px;}
+  .pay-btn{font-size:15px;padding:16px;}
+}
+</style>
+</head>
+<body>
+<div class="urgency-topbar">
+  <i class="fas fa-clock" style="color:#b45309"></i> Oferta expira em: <span id="countdown">05:00</span>
+</div>
+
+<header class="site-header">
+  <img src="images/havan-logo.webp" alt="Havan">
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="stop-header">
+      <div class="stop-icon"><i class="fas fa-hand" style="font-size:24px"></i></div>
+      <div class="stop-title">Espera! Temos uma oferta para voce</div>
+      <div class="stop-sub">Preparamos um desconto especial para ativar seu cartao virtual agora mesmo.</div>
+    </div>
+    <div class="card-body">
+      <div style="text-align:center;">
+        <div class="offer-badge"><i class="fas fa-tag"></i> Oferta exclusiva de saida</div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="cg-card cg-no">
+          <div class="cg-title"><i class="fas fa-times-circle"></i> Sem ativacao</div>
+          <div class="cg-item"><i class="fas fa-calendar-xmark"></i> Espera 28 dias pelo fisico</div>
+          <div class="cg-item"><i class="fas fa-ban"></i> Sem PIX hoje</div>
+          <div class="cg-item"><i class="fas fa-cart-shopping"></i> Sem compras online</div>
+        </div>
+        <div class="cg-card cg-yes">
+          <div class="cg-title"><i class="fas fa-check-circle"></i> Com ativacao</div>
+          <div class="cg-item"><i class="fas fa-bolt"></i> Cartao virtual em 5 min</div>
+          <div class="cg-item"><i class="fas fa-circle-check"></i> PIX funcionando hoje</div>
+          <div class="cg-item"><i class="fas fa-globe"></i> Compre em qualquer site</div>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="price-label"><i class="fas fa-percent"></i> Desconto especial aplicado</div>
+        <div class="price-row-ds">
+          <div class="pr-old">R$29,37</div>
+          <div class="pr-new">R$19,37</div>
+        </div>
+        <div class="price-sub">Pagamento unico · valido somente agora</div>
+      </div>
+
+      <button class="pay-btn" id="btnPagar">
+        <i class="fas fa-bolt"></i> &nbsp;QUERO POR R$19,37 AGORA
+      </button>
+      <div class="security-row"><i class="fas fa-lock"></i> Pagamento 100% seguro</div>
+      <button class="reject-btn" onclick="irProximo()">Não quero, ir para próxima etapa →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Positivo Br. &middot; CNPJ: 10.573.521/0001-91</p>
+  <p><a href="#">Termos e condicoes</a> &middot; <a href="#">Privacidade</a></p>
+</footer>
+
+<div id="pix-overlay">
+  <div id="pix-modal">
+    <div style="background:#fff;padding:15px 20px 13px;display:flex;align-items:center;justify-content:space-between"><img src="images/havan-logo.webp" alt="Havan" style="height:28px;object-fit:contain"><div style="text-align:right"><div style="font-size:9px;color:#94a3b8;font-weight:700;text-transform:uppercase">Total</div><div style="font-size:20px;font-weight:900;color:#0f172a">R$ <span style="color:#00A650">19,37</span></div></div></div>
+    <div style="background:linear-gradient(90deg,#f0fdf4,#dcfce7);padding:6px 20px;display:flex;align-items:center;gap:7px;border-top:1px solid #d1fae5;border-bottom:1px solid #d1fae5"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg><span style="font-size:10.5px;color:#15803d;font-weight:700">100% regulamentado pelo Banco Central do Brasil</span></div>
+    <div id="pix-loading" style="padding:44px 20px;text-align:center"><div style="position:relative;width:52px;height:52px;margin:0 auto 18px"><div style="position:absolute;inset:0;border-radius:50%;border:3px solid #d1fae5"></div><div style="position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#00A650;animation:pix-spin .7s linear infinite"></div><div style="position:absolute;inset:8px;border-radius:50%;background:#f0fdf4;display:grid;place-items:center;font-size:16px">💳</div></div><div style="font-size:15px;color:#0f172a;font-weight:800;margin-bottom:4px">Gerando seu PIX...</div><div style="font-size:12px;color:#94a3b8">Conectando ao sistema bancário</div></div>
+    <div id="pix-content" style="display:none">
+      <div style="background:linear-gradient(160deg,#f0fdf4,#fff);padding:18px 20px 14px;text-align:center;border-bottom:1px solid #f1f5f9">
+        <div style="display:flex;align-items:flex-start;justify-content:center;gap:0;margin-bottom:16px"><div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px"><div style="width:30px;height:30px;border-radius:50%;background:#00A650;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff">1</div><span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Abra seu<br>banco</span></div><div style="flex:1;height:1.5px;background:linear-gradient(90deg,#00A650,#86efac);margin-top:15px;border-radius:99px"></div><div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px"><div style="width:30px;height:30px;border-radius:50%;background:#00A650;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff">2</div><span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Escaneie<br>o QR</span></div><div style="flex:1;height:1.5px;background:linear-gradient(90deg,#86efac,#00A650);margin-top:15px;border-radius:99px"></div><div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px"><div style="width:30px;height:30px;border-radius:50%;background:#00A650;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff">3</div><span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Confirme<br>o valor</span></div></div>
+        <div style="display:inline-flex;padding:10px;border-radius:18px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1);border:1.5px solid #f1f5f9;margin-bottom:12px"><img id="pix-qr" src="" alt="QR Code" style="width:176px;height:176px;border-radius:10px;display:block"></div>
+        <div style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #d1fae5;border-radius:99px;padding:5px 14px 5px 10px"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;animation:pix-pulse 1.3s ease-in-out infinite"></span><span style="font-size:11.5px;color:#475569;font-weight:600">Expira em</span><strong id="pix-timer" style="font-size:13px;color:#00A650;font-weight:900;font-variant-numeric:tabular-nums">15:00</strong></div>
+      </div>
+      <div style="padding:16px 20px 20px"><div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:13px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:9.5px;color:#94a3b8;font-weight:800;text-transform:uppercase">Pix copia e cola</span><span style="font-size:9px;color:#00A650;font-weight:700;background:#f0fdf4;padding:2px 7px;border-radius:99px">GERADO</span></div><div id="pix-code-preview" style="font-size:11px;color:#334155;font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="pix-code-full" style="display:none"></div></div>
+      <button onclick="copiarPix()" id="pix-copy-btn" style="width:100%;padding:15px;background:linear-gradient(135deg,#00c95e,#00A650);color:#fff;border:none;border-radius:15px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(0,166,80,.4)">📋 &nbsp;Copiar código PIX</button>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px"><span style="width:6px;height:6px;border-radius:50%;background:#f59e0b;display:inline-block;animation:pix-pulse 1s infinite"></span><span style="font-size:11px;color:#94a3b8">Verificando pagamento automaticamente...</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DUTTYFY_URL='https://www.pagamentos-seguros.app/api-pix/EzVipJEpCCknJfubMi1KR8X4UBeU3qX41lMryonNo4WkPP1noYeE3xtgmWYsKoXIt9-XRrhqwuP7N63V1sP47A';
+const nome=localStorage.getItem('site.nome')||'Cliente';
+let _tx=null,_poll=null,_pt=null,_code='',_notifInterval=null;
+let secs=5*60;const cdEl=document.getElementById('countdown');
+const cd=setInterval(()=>{if(secs<=0){clearInterval(cd);return;}secs--;cdEl.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');},1000);
+
+function showPixNotif(){
+  const timer=document.getElementById('pix-timer');
+  if(!timer||!document.getElementById('pix-overlay').classList.contains('open')) return;
+  const timeText=timer.textContent;
+  const pix=document.getElementById('pix-overlay');
+  if(!pix.querySelector('.pix-notif-toast')){
+    const toast=document.createElement('div');
+    toast.className='pix-notif-toast';
+    toast.innerHTML='<i class="fas fa-hourglass-half"></i> PIX expira em '+timeText;
+    toast.style.cssText='position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#ff6b6b;color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:600;z-index:10000;box-shadow:0 4px 12px rgba(0,0,0,0.2);display:flex;align-items:center;gap:8px;animation:slideUp 0.3s ease;';
+    document.body.appendChild(toast);
+    setTimeout(()=>toast.remove(),3000);
+  }
+}
+
+document.getElementById('btnPagar').addEventListener('click',async()=>{
+  const btn=document.getElementById('btnPagar');btn.textContent='Gerando PIX...';btn.disabled=true;
+  const cpf=(localStorage.getItem('site.cpf')||'').replace(/\D/g,'').slice(0,11);
+  const wpp=localStorage.getItem('site.whatsapp')||'11999999999';
+  const emailSalvo=localStorage.getItem('site.email')||'';
+  const email=(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailSalvo))?emailSalvo:(cpf?cpf+'@havan.com.br':'cliente@havan.com.br');
+  document.getElementById('pix-overlay').classList.add('open');document.getElementById('pix-loading').style.display='block';document.getElementById('pix-content').style.display='none';
+  try{
+    const r=await fetch(DUTTYFY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:1937,description:'Ativacao DS Havan',customer:{name:nome,document:cpf,email:email,phone:wpp.replace(/^0/,'')},item:{title:'Ativacao DS Havan',price:1937,quantity:1},paymentMethod:'PIX',utm:''})});
+    const d=await r.json();_tx=d.transactionId;_code=d.pixCode;
+    document.getElementById('pix-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(_code);
+    document.getElementById('pix-code-preview').textContent=_code.slice(0,42)+'...';document.getElementById('pix-code-full').textContent=_code;
+    document.getElementById('pix-loading').style.display='none';document.getElementById('pix-content').style.display='block';
+    _poll=setInterval(async()=>{try{const r2=await fetch(DUTTYFY_URL+'?transactionId='+encodeURIComponent(_tx));const d2=await r2.json();if(d2.status==='COMPLETED'){clearInterval(_poll);clearInterval(_pt);if(_notifInterval)clearInterval(_notifInterval);if(typeof fbq!=='undefined')fbq('track','Purchase',{value:19.37,currency:'BRL',content_name:'Downsell 1'});fetch('https://api.utmify.com.br/api-credentials/orders',{method:'POST',headers:{'Content-Type':'application/json','x-api-token':'ZVtKYDuNjBD6q43VvMDrpLUFWynwKJ9Uq5GS'},body:JSON.stringify({orderId:_tx,platform:'other',paymentMethod:'pix',status:'paid',value:19.37,currency:'BRL'})}).catch(()=>{});window.location.href='upsell2.html';}}catch(_){}},15000);
+    let ps=15*60;const pe=document.getElementById('pix-timer');
+    _pt=setInterval(()=>{if(ps<=0){clearInterval(_pt);return;}ps--;pe.textContent=String(Math.floor(ps/60)).padStart(2,'0')+':'+String(ps%60).padStart(2,'0');},1000);
+    _notifInterval=setInterval(showPixNotif,15000);showPixNotif();
+  }catch(e){btn.innerHTML='<i class="fas fa-bolt"></i> &nbsp;QUERO POR R$19,37 AGORA';btn.disabled=false;document.getElementById('pix-overlay').classList.remove('open');alert('Erro ao gerar PIX. Tente novamente.');}
+});
+function copiarPix(){const code=document.getElementById('pix-code-full').textContent;navigator.clipboard.writeText(code).then(()=>{const b=document.getElementById('pix-copy-btn');b.textContent='✅ Copiado!';setTimeout(()=>b.textContent='📋  Copiar código PIX',2500);});}
+function irProximo(){window.location.href='upsell2.html';}
+</script>
+</body>
+</html>

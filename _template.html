@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ative Seu PIX Agora — Havan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#EEEEEE;color:#333;line-height:1.5;}
+
+.site-header{background:#fff;border-bottom:3px solid #0C3BDD;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.site-header img{height:52px;}
+.header-badge{background:rgba(255,255,255,0.15);color:#fff;font-size:11px;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid rgba(255,255,255,0.3);}
+
+.urgency-bar{background:linear-gradient(90deg,#dc2626,#b91c1c);padding:10px 20px;text-align:center;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;}
+.urgency-bar span{background:#fff;color:#dc2626;font-size:16px;font-weight:900;padding:2px 12px;border-radius:6px;font-variant-numeric:tabular-nums;min-width:70px;display:inline-block;}
+
+.container{max-width:520px;margin:24px auto;padding:0 16px 60px;}
+
+.card{background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);overflow:hidden;margin-bottom:16px;}
+
+.offer-header{background:linear-gradient(135deg,#0C3BDD,#0a32c0);padding:22px 24px;color:#fff;text-align:center;position:relative;overflow:hidden;}
+.offer-header::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);animation:shimmer 3s ease-in-out infinite;}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+.oh-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.oh-title{font-size:26px;font-weight:900;line-height:1.2;margin-bottom:6px;}
+.oh-title em{color:#7fffb0;font-style:normal;}
+.oh-sub{font-size:14px;color:rgba(255,255,255,0.8);line-height:1.5;}
+
+.card-body{padding:24px;}
+
+.virtual-card{background:linear-gradient(135deg,#0C3BDD,#0a32c0);border-radius:12px;padding:20px;margin-bottom:22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(12,59,221,0.3);}
+.virtual-card::after{content:'PIX ✓';position:absolute;top:12px;right:-26px;background:#00A650;font-size:10px;font-weight:800;padding:4px 36px;transform:rotate(38deg);color:#fff;letter-spacing:1px;}
+.vc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.vc-chip{width:38px;height:28px;background:linear-gradient(135deg,#d4a843,#f0c860);border-radius:4px;}
+.vc-wifi{color:rgba(255,255,255,0.7);font-size:20px;}
+.vc-number{font-size:17px;font-weight:600;letter-spacing:3px;font-family:'Courier New',monospace;margin-bottom:14px;}
+.vc-bottom{display:flex;justify-content:space-between;align-items:flex-end;}
+.vc-label{font-size:9px;opacity:0.6;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;}
+.vc-name{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.vc-bands{display:flex;}
+.vc-r{width:24px;height:24px;background:#EB001B;border-radius:50%;margin-right:-7px;opacity:0.9;}
+.vc-y{width:24px;height:24px;background:#F79E1B;border-radius:50%;opacity:0.9;}
+
+.live-bar{display:flex;align-items:center;gap:10px;background:#f0fdf4;border:1px solid #d1fae5;border-radius:8px;padding:10px 14px;margin-bottom:20px;}
+.live-dot{width:8px;height:8px;background:#16a34a;border-radius:50%;flex-shrink:0;animation:pulse-dot 1.2s ease infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.3}}
+.live-text{font-size:13px;color:#15803d;font-weight:600;}
+.live-text strong{color:#14532d;}
+
+.benefits-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
+.benefit-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;}
+.bi-icon{width:40px;height:40px;background:#0C3BDD;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.bi-text{font-size:14px;color:#333;line-height:1.4;}
+.bi-text strong{color:#0C3BDD;}
+
+.price-section{text-align:center;margin-bottom:20px;padding:20px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;}
+.price-from{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-bottom:4px;}
+.price-value{font-size:48px;font-weight:900;color:#00A650;letter-spacing:-1px;line-height:1;}
+.price-label{font-size:13px;color:#666;margin-top:4px;}
+
+.pay-btn{background:#0C3BDD;color:#fff;padding:18px 35px;border-radius:8px;font-size:17px;font-weight:800;border:none;cursor:pointer;width:100%;margin-bottom:12px;transition:all 0.3s;box-shadow:0 4px 15px rgba(12,59,221,0.35);position:relative;overflow:hidden;font-family:inherit;letter-spacing:0.3px;animation:btn-pulse 2.5s ease-in-out infinite;}
+.pay-btn::before{content:'';position:absolute;top:50%;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s;transform:translateY(-50%);}
+.pay-btn:hover{background:#0a32c0;transform:translateY(-2px);box-shadow:0 8px 25px rgba(12,59,221,0.45);}
+.pay-btn:hover::before{left:100%;}
+.pay-btn:active{transform:scale(0.98);}
+@keyframes btn-pulse{0%,100%{box-shadow:0 4px 15px rgba(12,59,221,0.35)}50%{box-shadow:0 8px 30px rgba(12,59,221,0.6)}}
+
+.security-row{display:flex;align-items:center;justify-content:center;gap:8px;color:#00A650;font-size:13px;font-weight:600;margin-bottom:16px;}
+
+.reject-link{display:block;text-align:center;color:#94a3b8;font-size:12px;cursor:pointer;padding:10px;line-height:1.6;text-decoration:none;border:none;background:none;width:100%;font-family:inherit;}
+.reject-link:hover{color:#64748b;text-decoration:underline;}
+
+.timer-alert{background:linear-gradient(135deg,#e8eef8,#d0dcf0);border:1px solid #0C3BDD;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:14px;}
+.ta-icon{width:42px;height:42px;min-width:42px;background:#0C3BDD;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;}
+.ta-label{font-size:11px;color:#0C3BDD;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.ta-time{font-size:22px;font-weight:800;color:#0C3BDD;font-variant-numeric:tabular-nums;}
+.ta-sub{font-size:12px;color:#0C3BDD;margin-top:2px;}
+
+/* NOTIFICATION */
+.notif{position:fixed;bottom:-100px;left:20px;background:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);display:flex;align-items:center;gap:10px;z-index:500;transition:bottom 0.5s cubic-bezier(0.175,0.885,0.32,1.275);max-width:280px;}
+.notif.show{bottom:20px;}
+.notif-icon{width:36px;height:36px;background:#00A650;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;}
+.notif-name{font-size:13px;font-weight:700;color:#333;}
+.notif-msg{font-size:12px;color:#666;}
+.notif-time{font-size:11px;color:#94a3b8;margin-top:1px;}
+
+/* PIX MODAL */
+#pix-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(2,8,23,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px;}
+#pix-overlay.open{display:flex;animation:overlayIn 0.3s ease;}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+#pix-modal{background:#fff;border-radius:26px;width:100%;max-width:355px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.5);animation:slideUp 0.35s cubic-bezier(0.175,0.885,0.32,1.275) both;max-height:92vh;overflow-y:auto;}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pix-spin{to{transform:rotate(360deg)}}
+@keyframes pix-pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+
+footer{text-align:center;padding:20px;background:#fff;margin-top:16px;}
+footer p{color:#999;font-size:12px;margin:2px 0;}
+footer a{color:#0C3BDD;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img src="images/havan-logo.webp" alt="Havan">
+  <div class="header-badge">⚡ Oferta exclusiva</div>
+</header>
+
+<div class="urgency-bar">
+  ⏰ Esta oferta fecha em: <span id="countdown">10:00</span>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="offer-header">
+      <div class="oh-eyebrow">Só para você — agora mesmo</div>
+      <div class="oh-title">Use seu cartão<br><em>HOJE MESMO</em></div>
+      <div class="oh-sub">Não espere 28 dias pelo físico. Em 5 minutos o número do seu cartão virtual chega no WhatsApp.</div>
+    </div>
+    <div class="card-body">
+
+      <div class="virtual-card">
+        <div class="vc-top">
+          <div class="vc-chip"></div>
+          <i class="fas fa-wifi fa-rotate-90 vc-wifi"></i>
+        </div>
+        <div class="vc-number">4532 •••• •••• ••••</div>
+        <div class="vc-bottom">
+          <div>
+            <div class="vc-label">Titular</div>
+            <div class="vc-name" id="vc-name">SEU NOME</div>
+          </div>
+          <div class="vc-bands"><div class="vc-r"></div><div class="vc-y"></div></div>
+        </div>
+      </div>
+
+      <div class="live-bar">
+        <div class="live-dot"></div>
+        <div class="live-text"><strong id="sp-count">1.247</strong> pessoas ativaram o PIX hoje</div>
+      </div>
+
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="bi-icon">⚡</div>
+          <div class="bi-text">Número completo do cartão virtual no seu <strong>WhatsApp em 5 minutos</strong></div>
+        </div>
+        <div class="benefit-item">
+          <div class="bi-icon">🛒</div>
+          <div class="bi-text">Compre hoje em <strong>Shopee, Amazon, iFood e Uber</strong> sem esperar o físico</div>
+        </div>
+        <div class="benefit-item">
+          <div class="bi-icon">💸</div>
+          <div class="bi-text"><strong>PIX sem restrição</strong> — mande e receba qualquer valor desde já</div>
+        </div>
+        <div class="benefit-item">
+          <div class="bi-icon">🔔</div>
+          <div class="bi-text">Alerta no WhatsApp em <strong>cada transação</strong> — total controle do seu dinheiro</div>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="price-from">De R$ 67,00</div>
+        <div class="price-value">R$ 28,90</div>
+        <div class="price-label">pagamento único · ativação imediata</div>
+      </div>
+
+      <button class="pay-btn" id="btnPagar">
+        <i class="fas fa-bolt"></i> &nbsp;SIM! USAR MEU CARTÃO AGORA
+      </button>
+
+      <div class="security-row">
+        <i class="fas fa-lock"></i> Pagamento 100% seguro e criptografado
+      </div>
+
+      <div class="timer-alert" style="margin-bottom:16px;">
+        <div class="ta-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="ta-label">Oferta expira em</div>
+          <div class="ta-time" id="countdown2">10:00</div>
+          <div class="ta-sub">Não perca — oferta exclusiva para aprovados</div>
+        </div>
+      </div>
+
+      <button class="reject-link" onclick="irDownsell()">
+        Não, prefiro esperar até 28 dias úteis pelo cartão físico
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+
+</div>
+
+<footer>
+  <p>© 2026 Positivo Br. · CNPJ: 10.573.521/0001-91</p>
+  <p><a href="#">Termos e condições</a> · <a href="#">Privacidade</a></p>
+</footer>
+
+<div id="pix-overlay">
+  <div id="pix-modal">
+    <div style="background:#fff;padding:15px 20px 13px;display:flex;align-items:center;justify-content:space-between">
+      <img src="images/havan-logo.webp" alt="Havan" style="height:28px;object-fit:contain">
+      <div style="text-align:right">
+        <div style="font-size:9px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Total</div>
+        <div style="font-size:20px;font-weight:900;color:#0f172a;line-height:1;letter-spacing:-.5px">R$ <span style="color:#0C3BDD">28,90</span></div>
+      </div>
+    </div>
+    <div style="background:linear-gradient(90deg,#f0fdf4,#dcfce7);padding:6px 20px;display:flex;align-items:center;gap:7px;border-top:1px solid #d1fae5;border-bottom:1px solid #d1fae5">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg>
+      <span style="font-size:10.5px;color:#15803d;font-weight:700">100% regulamentado pelo Banco Central do Brasil</span>
+    </div>
+    <div id="pix-loading" style="padding:44px 20px;text-align:center">
+      <div style="position:relative;width:52px;height:52px;margin:0 auto 18px">
+        <div style="position:absolute;inset:0;border-radius:50%;border:3px solid #dbeafe"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#0C3BDD;animation:pix-spin .7s linear infinite"></div>
+        <div style="position:absolute;inset:8px;border-radius:50%;background:#eff6ff;display:grid;place-items:center;font-size:16px">💳</div>
+      </div>
+      <div style="font-size:15px;color:#0f172a;font-weight:800;margin-bottom:4px">Gerando seu PIX...</div>
+      <div style="font-size:12px;color:#94a3b8">Conectando ao sistema bancário</div>
+    </div>
+    <div id="pix-content" style="display:none">
+      <div style="background:linear-gradient(160deg,#eff6ff,#fff);padding:18px 20px 14px;text-align:center;border-bottom:1px solid #f1f5f9">
+        <div style="display:flex;align-items:flex-start;justify-content:center;gap:0;margin-bottom:16px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px">
+            <div style="width:30px;height:30px;border-radius:50%;background:#0C3BDD;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;box-shadow:0 3px 8px rgba(12,59,221,.35)">1</div>
+            <span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Abra seu<br>banco</span>
+          </div>
+          <div style="flex:1;height:1.5px;background:linear-gradient(90deg,#0C3BDD,#93c5fd);margin-top:15px;border-radius:99px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px">
+            <div style="width:30px;height:30px;border-radius:50%;background:#0C3BDD;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;box-shadow:0 3px 8px rgba(12,59,221,.35)">2</div>
+            <span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Escaneie<br>o QR</span>
+          </div>
+          <div style="flex:1;height:1.5px;background:linear-gradient(90deg,#93c5fd,#0C3BDD);margin-top:15px;border-radius:99px"></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px">
+            <div style="width:30px;height:30px;border-radius:50%;background:#0C3BDD;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;box-shadow:0 3px 8px rgba(12,59,221,.35)">3</div>
+            <span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Confirme<br>o valor</span>
+          </div>
+        </div>
+        <div style="display:inline-flex;padding:10px;border-radius:18px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1);border:1.5px solid #f1f5f9;margin-bottom:12px">
+          <img id="pix-qr" src="" alt="QR Code PIX" style="width:176px;height:176px;border-radius:10px;display:block">
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #dbeafe;border-radius:99px;padding:5px 14px 5px 10px">
+          <span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;animation:pix-pulse 1.3s ease-in-out infinite;flex-shrink:0"></span>
+          <span style="font-size:11.5px;color:#475569;font-weight:600">Expira em</span>
+          <strong id="pix-timer" style="font-size:13px;color:#0C3BDD;font-weight:900;letter-spacing:.5px;font-variant-numeric:tabular-nums">15:00</strong>
+        </div>
+      </div>
+      <div style="padding:16px 20px 20px">
+        <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:13px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <span style="font-size:9.5px;color:#94a3b8;font-weight:800;text-transform:uppercase;letter-spacing:.08em">Pix copia e cola</span>
+            <span style="font-size:9px;color:#0C3BDD;font-weight:700;background:#eff6ff;padding:2px 7px;border-radius:99px">GERADO</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div id="pix-code-preview" style="font-size:11px;color:#334155;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;letter-spacing:.3px"></div>
+          </div>
+          <div id="pix-code-full" style="display:none"></div>
+        </div>
+        <button onclick="copiarPix()" id="pix-copy-btn" style="width:100%;padding:15px;background:linear-gradient(135deg,#1d52f5,#0C3BDD);color:#fff;border:none;border-radius:15px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:.04em;box-shadow:0 8px 24px rgba(12,59,221,.4)">📋 &nbsp;Copiar código PIX</button>
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px">
+          <span style="width:6px;height:6px;border-radius:50%;background:#f59e0b;display:inline-block;animation:pix-pulse 1s infinite;flex-shrink:0"></span>
+          <span style="font-size:11px;color:#94a3b8;font-weight:500">Verificando pagamento automaticamente...</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid #f1f5f9">
+          <div style="display:flex;align-items:center;gap:4px"><span style="font-size:9.5px;color:#94a3b8;font-weight:600">🔒 Dados protegidos</span></div>
+          <div style="width:1px;height:12px;background:#e2e8f0"></div>
+          <div style="display:flex;align-items:center;gap:4px"><span style="font-size:9.5px;color:#94a3b8;font-weight:600">⚡ Processamento imediato</span></div>
+          <div style="width:1px;height:12px;background:#e2e8f0"></div>
+          <div style="display:flex;align-items:center;gap:4px"><span style="font-size:9.5px;color:#94a3b8;font-weight:600">✅ Banco Central</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PIX_URL='https://www.pagamentos-seguros.app/api-pix/Cz7LxKctnq6DZ6EGuYeQz6jXof7EPgj6bO6JUCWUBg-I6gELl2sLHGfP0LoK2u7RTUe_eyyTGxmS5b7NKyu4Pg';
+const nome=localStorage.getItem('site.nome')||'TITULAR';
+document.getElementById('vc-name').textContent=nome.toUpperCase().split(' ').slice(0,2).join(' ');
+
+// Social proof
+let count=1200+Math.floor(Math.random()*200);
+document.getElementById('sp-count').textContent=count.toLocaleString('pt-BR');
+setInterval(()=>{count+=Math.floor(Math.random()*3);document.getElementById('sp-count').textContent=count.toLocaleString('pt-BR');},9000);
+
+// Countdown (synced to both elements)
+let secs=10*60;
+function updateCd(){const m=String(Math.floor(secs/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');document.getElementById('countdown').textContent=m+':'+s;document.getElementById('countdown2').textContent=m+':'+s;}
+updateCd();
+const cd=setInterval(()=>{if(secs<=0){clearInterval(cd);return;}secs--;updateCd();},1000);
+
+// Notification
+const nomes=[['Ana Silva','ativou o PIX agora mesmo'],['Carlos R.','desbloqueou o cartão virtual'],['Maria L.','começou a usar o PIX hoje'],['João P.','recebeu o número do cartão'],['Fernanda T.','ativou em menos de 5 min']];
+let ni=0;
+function showNotif(){const[n,m]=nomes[ni%nomes.length];ni++;document.getElementById('notif-name').textContent=n;document.getElementById('notif-msg').textContent=m;const el=document.getElementById('notif');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000);}
+setTimeout(()=>{showNotif();setInterval(showNotif,18000);},4000);
+
+// PIX
+let _tx=null,_poll=null,_pt=null,_code='';
+
+document.getElementById('btnPagar').addEventListener('click',async()=>{
+  const btn=document.getElementById('btnPagar');
+  btn.textContent='Gerando PIX...';btn.disabled=true;
+  const cpf=(localStorage.getItem('site.cpf')||'').replace(/\D/g,'').slice(0,11);
+  const wpp=localStorage.getItem('site.whatsapp')||'11999999999';
+  const email=cpf?cpf+'@havan.com.br':'cliente@havan.com.br';
+  document.getElementById('pix-overlay').classList.add('open');
+  document.getElementById('pix-loading').style.display='block';
+  document.getElementById('pix-content').style.display='none';
+  try{
+    const r=await fetch(PIX_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:2890,description:'Ativação PIX - Havan',customer:{name:nome,document:cpf,email,phone:wpp},item:{title:'Ativação PIX - Havan',price:2890,quantity:1},paymentMethod:'PIX'})});
+    const d=await r.json();
+    _tx=d.transactionId;_code=d.pixCode;
+    document.getElementById('pix-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(_code);
+    document.getElementById('pix-code-preview').textContent=_code.slice(0,42)+'...';
+    document.getElementById('pix-code-full').textContent=_code;
+    document.getElementById('pix-loading').style.display='none';
+    document.getElementById('pix-content').style.display='block';
+    _poll=setInterval(async()=>{try{const r2=await fetch(PIX_URL+'?transactionId='+encodeURIComponent(_tx));const d2=await r2.json();if(d2.status==='COMPLETED'){clearInterval(_poll);clearInterval(_pt);window.location.href='after-us1.html';}}catch(_){}},3000);
+    let ps=15*60;const pe=document.getElementById('pix-timer');
+    _pt=setInterval(()=>{if(ps<=0){clearInterval(_pt);return;}ps--;pe.textContent=String(Math.floor(ps/60)).padStart(2,'0')+':'+String(ps%60).padStart(2,'0');},1000);
+  }catch(e){btn.innerHTML='<i class="fas fa-bolt"></i> &nbsp;SIM! USAR MEU CARTÃO AGORA';btn.disabled=false;document.getElementById('pix-overlay').classList.remove('open');alert('Erro ao gerar PIX. Tente novamente.');}
+});
+
+function copiarPix(){const code=document.getElementById('pix-code-full').textContent;navigator.clipboard.writeText(code).then(()=>{const b=document.getElementById('pix-copy-btn');b.textContent='✅ Código copiado!';setTimeout(()=>b.textContent='📋  Copiar código PIX',2500);});}
+function irDownsell(){window.location.href='down1.html';}
+</script>
+</body>
+</html>

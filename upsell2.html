@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Limite R$7.500 — Havan</title>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','903621519374550');
+fbq('init','2171491290334081');
+fbq('track','PageView');
+</script>
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#EEEEEE;color:#333;line-height:1.5;}
+
+/* ── Animations ── */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+@keyframes btn-pulse{0%,100%{box-shadow:0 4px 15px rgba(0,166,80,0.35)}50%{box-shadow:0 8px 30px rgba(0,166,80,0.6)}}
+@keyframes arrowPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(0,166,80,0.4);}
+  50%{transform:scale(1.12);box-shadow:0 0 0 10px rgba(0,166,80,0);}
+}
+@keyframes upgradeGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(0,166,80,0.08);}
+  50%{box-shadow:0 0 18px 4px rgba(0,166,80,0.15);}
+}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pix-spin{to{transform:rotate(360deg)}}
+@keyframes pix-pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+@keyframes progressFill{from{width:0}to{width:100%}}
+
+/* ── Urgency bar ── */
+.urgency-topbar{background:#0C3BDD;padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;color:#fff;}
+.urgency-topbar span{background:#fff;color:#dc2626;font-size:16px;font-weight:900;padding:2px 12px;border-radius:6px;font-variant-numeric:tabular-nums;min-width:70px;display:inline-block;}
+
+/* ── Header ── */
+.site-header{background:#fff;border-bottom:3px solid #0C3BDD;padding:14px 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.site-header img{height:52px;width:auto;}
+.header-badge{display:none;}
+
+/* ── Container & Card ── */
+.container{max-width:520px;margin:24px auto;padding:0 16px 60px;}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);overflow:hidden;margin-bottom:16px;animation:fadeInUp 0.6s ease both;}
+
+/* ── Offer Header ── */
+.offer-header{background:linear-gradient(135deg,#0C3BDD,#0a32c0);padding:26px 24px;color:#333;text-align:center;position:relative;overflow:hidden;}
+.offer-header::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);animation:shimmer 3s ease-in-out infinite;}
+.oh-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.7);margin-bottom:8px;}
+.oh-title{font-size:26px;font-weight:900;line-height:1.2;margin-bottom:6px;color:#fff;}
+.oh-title em{color:#00A650;font-style:normal;}
+.oh-sub{font-size:14px;color:rgba(255,255,255,0.8);line-height:1.5;}
+
+/* ── Card Body ── */
+.card-body{padding:24px;}
+
+/* ── Limit Comparison ── */
+.limit-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:20px;animation:fadeInUp 0.6s ease 0.15s both;}
+.lc-box{text-align:center;padding:18px 12px;border-radius:10px;transition:transform 0.3s ease;}
+.lc-current{background:#f8fafc;border:1.5px solid #e2e8f0;}
+.lc-upgrade{background:#f0fdf4;border:1.5px solid #86efac;animation:upgradeGlow 2.5s ease-in-out infinite;}
+.lc-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.lc-current .lc-label{color:#94a3b8;}
+.lc-upgrade .lc-label{color:#16a34a;}
+.lc-value{font-size:26px;font-weight:900;}
+.lc-current .lc-value{color:#94a3b8;}
+.lc-upgrade .lc-value{color:#00A650;}
+.lc-tag{font-size:11px;font-weight:700;margin-top:4px;}
+.lc-current .lc-tag{color:#94a3b8;}
+.lc-upgrade .lc-tag{color:#16a34a;}
+.lc-arrow{width:36px;height:36px;background:#00A650;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0;margin:0 auto;animation:arrowPulse 2s ease-in-out infinite;}
+
+/* ── Progress Bar ── */
+.limit-progress{margin-bottom:24px;animation:fadeInUp 0.6s ease 0.25s both;}
+.limit-progress-labels{display:flex;justify-content:space-between;margin-bottom:6px;}
+.limit-progress-labels span{font-size:11px;font-weight:700;color:#94a3b8;}
+.limit-progress-labels span:last-child{color:#00A650;}
+.limit-progress-bar{height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden;position:relative;}
+.limit-progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0C3BDD,#00A650);width:100%;animation:progressFill 1.5s ease 0.6s both;}
+
+/* ── Benefits ── */
+.benefits-list{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
+.benefit-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;opacity:0;animation:fadeInUp 0.5s ease both;transition:transform 0.2s ease, box-shadow 0.2s ease;}
+.benefit-item:nth-child(1){animation-delay:0.35s;}
+.benefit-item:nth-child(2){animation-delay:0.45s;}
+.benefit-item:nth-child(3){animation-delay:0.55s;}
+.benefit-item:nth-child(4){animation-delay:0.65s;}
+.benefit-item:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.bi-icon{width:40px;height:40px;background:#0C3BDD;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.bi-text{font-size:14px;color:#333;line-height:1.4;}
+.bi-text strong{color:#00A650;}
+
+/* ── Price Section ── */
+.price-section{text-align:center;margin-bottom:20px;padding:20px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;animation:fadeInUp 0.6s ease 0.75s both;}
+.price-from{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-bottom:4px;}
+.price-value{font-size:48px;font-weight:900;color:#00A650;letter-spacing:-1px;line-height:1;}
+.price-label{font-size:13px;color:#666;margin-top:4px;}
+
+/* ── Timer Alert ── */
+.timer-alert{background:linear-gradient(135deg,#e8f8ef,#d0f0dc);border:1px solid #00A650;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;animation:fadeInUp 0.6s ease 0.85s both;}
+.ta-icon{width:42px;height:42px;min-width:42px;background:#00A650;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;}
+.ta-label{font-size:11px;color:#00A650;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.ta-time{font-size:22px;font-weight:800;color:#00A650;font-variant-numeric:tabular-nums;}
+.ta-sub{font-size:12px;color:#00A650;margin-top:2px;}
+
+/* ── CTA Button ── */
+.pay-btn{background:#00A650;color:#fff;padding:18px 35px;border-radius:8px;font-size:17px;font-weight:800;border:none;cursor:pointer;width:100%;margin-bottom:12px;transition:all 0.3s;box-shadow:0 4px 15px rgba(0,166,80,0.35);position:relative;overflow:hidden;font-family:inherit;animation:fadeInUp 0.6s ease 0.95s both, btn-pulse 2.5s ease-in-out 1.6s infinite;}
+.pay-btn::before{content:'';position:absolute;top:50%;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);transition:left 0.5s;transform:translateY(-50%);}
+.pay-btn:hover{background:#008a42;transform:translateY(-2px);}
+.pay-btn:hover::before{left:100%;}
+
+/* ── Security Row ── */
+.security-row{display:flex;align-items:center;justify-content:center;gap:8px;color:#00A650;font-size:13px;font-weight:600;margin-bottom:14px;animation:fadeInUp 0.5s ease 1s both;}
+
+/* ── Reject Button (visible, styled) ── */
+.reject-btn{
+  display:block;
+  width:100%;
+  padding:16px 20px;
+  background:#fff;
+  border:2px solid #e53935;
+  border-radius:10px;
+  color:#e53935;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  text-align:center;
+  transition:all 0.2s;
+  font-family:inherit;
+  margin-top:12px;
+  box-shadow:0 2px 8px rgba(229,57,53,0.15);
+  animation:fadeInUp 0.5s ease 1.05s both;
+}
+.reject-btn:hover{
+  border-color:#9ca3af;
+  color:#4b5563;
+  background:#f9fafb;
+}
+
+/* ── Social Proof Notification ── */
+.notif{position:fixed;bottom:-100px;left:20px;background:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.15);display:flex;align-items:center;gap:10px;z-index:500;transition:bottom 0.5s cubic-bezier(0.175,0.885,0.32,1.275);max-width:280px;}
+.notif.show{bottom:20px;}
+.notif-icon{width:36px;height:36px;background:#00A650;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;}
+.notif-name{font-size:13px;font-weight:700;color:#333;}
+.notif-msg{font-size:12px;color:#666;}
+
+/* ── PIX Modal ── */
+#pix-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(2,8,23,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px;}
+#pix-overlay.open{display:flex;animation:overlayIn 0.3s ease;}
+#pix-modal{background:#fff;border-radius:26px;width:100%;max-width:355px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.5);animation:slideUp 0.35s cubic-bezier(0.175,0.885,0.32,1.275) both;max-height:92vh;overflow-y:auto;}
+
+/* ── Footer ── */
+footer{text-align:center;padding:20px;background:#fff;margin-top:16px;}
+footer p{color:#999;font-size:12px;margin:2px 0;}
+footer a{color:#0C3BDD;text-decoration:none;}
+
+/* ── Small screens ── */
+@media(max-width:380px){
+  .limit-compare{gap:6px;}
+  .lc-box{padding:12px 6px;}
+  .lc-value{font-size:20px;}
+  .lc-label{font-size:9px;}
+  .price-value{font-size:36px;}
+  .oh-title{font-size:22px;}
+  .lc-arrow{width:28px;height:28px;font-size:12px;}
+}
+</style>
+</head>
+<body>
+<div class="urgency-topbar">
+  ⏰ Oferta expira em: <span id="countdown">10:00</span>
+</div>
+
+<header class="site-header">
+  <img src="images/havan-logo.webp" alt="Havan">
+</header>
+
+<div class="container">
+  <div class="card">
+    <div class="offer-header">
+      <div class="oh-eyebrow">Só para aprovados — agora</div>
+      <div class="oh-title">Seu limite pode ser<br><em>R$ 7.500 AGORA</em></div>
+      <div class="oh-sub">Seu perfil permite o limite máximo. Desbloqueie agora — é instantâneo.</div>
+    </div>
+    <div class="card-body">
+
+      <div class="limit-compare">
+        <div class="lc-box lc-current">
+          <div class="lc-label">Limite atual</div>
+          <div class="lc-value">R$4.750</div>
+          <div class="lc-tag">padrão</div>
+        </div>
+        <div class="lc-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="lc-box lc-upgrade">
+          <div class="lc-label">Com upgrade</div>
+          <div class="lc-value">R$7.500</div>
+          <div class="lc-tag">⬆ +R$2.750</div>
+        </div>
+      </div>
+
+      <div class="limit-progress">
+        <div class="limit-progress-labels">
+          <span>R$4.750 atual</span>
+          <span>R$7.500 máximo</span>
+        </div>
+        <div class="limit-progress-bar">
+          <div class="limit-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="benefits-list">
+        <div class="benefit-item">
+          <div class="bi-icon">💳</div>
+          <div class="bi-text">+R$2.750 de limite disponível <strong>imediatamente no app</strong></div>
+        </div>
+        <div class="benefit-item">
+          <div class="bi-icon">🛍️</div>
+          <div class="bi-text">Parcele compras maiores — <strong>TV, celular, eletrodomésticos</strong></div>
+        </div>
+        <div class="benefit-item">
+          <div class="bi-icon">🚀</div>
+          <div class="bi-text">Limite máximo Havan — <strong>sem possibilidade de upgrade futuro</strong></div>
+        </div>
+        <div class="benefit-item">
+          <div class="bi-icon">⚡</div>
+          <div class="bi-text">Ativo em <strong>menos de 5 minutos</strong> após confirmação</div>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <div class="price-from">De R$ 89,00</div>
+        <div class="price-value">R$ 25,37</div>
+        <div class="price-label">pagamento único · upgrade permanente</div>
+      </div>
+
+      <div class="timer-alert">
+        <div class="ta-icon"><i class="fas fa-clock"></i></div>
+        <div>
+          <div class="ta-label">Oferta expira em</div>
+          <div class="ta-time" id="countdown2">10:00</div>
+          <div class="ta-sub">Não perca — limite máximo liberado agora</div>
+        </div>
+      </div>
+
+      <button class="pay-btn" id="btnPagar">
+        <i class="fas fa-crown"></i> &nbsp;SIM! QUERO O LIMITE MÁXIMO
+      </button>
+      <div class="security-row"><i class="fas fa-lock"></i> Pagamento 100% seguro e criptografado</div>
+      <button class="reject-btn" onclick="irDownsell()">Não quero, manter limite atual →</button>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<footer>
+  <p>© 2026 Positivo Br. · CNPJ: 10.573.521/0001-91</p>
+  <p><a href="#">Termos e condições</a> · <a href="#">Privacidade</a></p>
+</footer>
+
+<div id="pix-overlay">
+  <div id="pix-modal">
+    <div style="background:#fff;padding:15px 20px 13px;display:flex;align-items:center;justify-content:space-between"><img src="images/havan-logo.webp" alt="Havan" style="height:28px;object-fit:contain"><div style="text-align:right"><div style="font-size:9px;color:#94a3b8;font-weight:700;text-transform:uppercase">Total</div><div style="font-size:20px;font-weight:900;color:#0f172a">R$ <span style="color:#00A650">25,37</span></div></div></div>
+    <div style="background:linear-gradient(90deg,#f0fdf4,#dcfce7);padding:6px 20px;display:flex;align-items:center;gap:7px;border-top:1px solid #d1fae5;border-bottom:1px solid #d1fae5"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z"/></svg><span style="font-size:10.5px;color:#15803d;font-weight:700">100% regulamentado pelo Banco Central do Brasil</span></div>
+    <div id="pix-loading" style="padding:44px 20px;text-align:center"><div style="position:relative;width:52px;height:52px;margin:0 auto 18px"><div style="position:absolute;inset:0;border-radius:50%;border:3px solid #d1fae5"></div><div style="position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#00A650;animation:pix-spin .7s linear infinite"></div><div style="position:absolute;inset:8px;border-radius:50%;background:#f0fdf4;display:grid;place-items:center;font-size:16px">💳</div></div><div style="font-size:15px;color:#0f172a;font-weight:800;margin-bottom:4px">Gerando seu PIX...</div><div style="font-size:12px;color:#94a3b8">Conectando ao sistema bancário</div></div>
+    <div id="pix-content" style="display:none">
+      <div style="background:linear-gradient(160deg,#f0fdf4,#fff);padding:18px 20px 14px;text-align:center;border-bottom:1px solid #f1f5f9">
+        <div style="display:flex;align-items:flex-start;justify-content:center;gap:0;margin-bottom:16px"><div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px"><div style="width:30px;height:30px;border-radius:50%;background:#00A650;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff">1</div><span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Abra seu<br>banco</span></div><div style="flex:1;height:1.5px;background:linear-gradient(90deg,#00A650,#86efac);margin-top:15px;border-radius:99px"></div><div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px"><div style="width:30px;height:30px;border-radius:50%;background:#00A650;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff">2</div><span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Escaneie<br>o QR</span></div><div style="flex:1;height:1.5px;background:linear-gradient(90deg,#86efac,#00A650);margin-top:15px;border-radius:99px"></div><div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:72px"><div style="width:30px;height:30px;border-radius:50%;background:#00A650;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff">3</div><span style="font-size:9.5px;color:#64748b;font-weight:600;text-align:center;line-height:1.3">Confirme<br>o valor</span></div></div>
+        <div style="display:inline-flex;padding:10px;border-radius:18px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1);border:1.5px solid #f1f5f9;margin-bottom:12px"><img id="pix-qr" src="" alt="QR Code" style="width:176px;height:176px;border-radius:10px;display:block"></div>
+        <div style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #d1fae5;border-radius:99px;padding:5px 14px 5px 10px"><span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;animation:pix-pulse 1.3s ease-in-out infinite"></span><span style="font-size:11.5px;color:#475569;font-weight:600">Expira em</span><strong id="pix-timer" style="font-size:13px;color:#00A650;font-weight:900;font-variant-numeric:tabular-nums">15:00</strong></div>
+      </div>
+      <div style="padding:16px 20px 20px"><div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:13px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:9.5px;color:#94a3b8;font-weight:800;text-transform:uppercase">Pix copia e cola</span><span style="font-size:9px;color:#00A650;font-weight:700;background:#f0fdf4;padding:2px 7px;border-radius:99px">GERADO</span></div><div id="pix-code-preview" style="font-size:11px;color:#334155;font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div><div id="pix-code-full" style="display:none"></div></div>
+      <button onclick="copiarPix()" id="pix-copy-btn" style="width:100%;padding:15px;background:linear-gradient(135deg,#00c95e,#00A650);color:#fff;border:none;border-radius:15px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(0,166,80,.4)">📋 &nbsp;Copiar código PIX</button>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px"><span style="width:6px;height:6px;border-radius:50%;background:#f59e0b;display:inline-block;animation:pix-pulse 1s infinite"></span><span style="font-size:11px;color:#94a3b8">Verificando pagamento automaticamente...</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DUTTYFY_URL='https://www.pagamentos-seguros.app/api-pix/EzVipJEpCCknJfubMi1KR8X4UBeU3qX41lMryonNo4WkPP1noYeE3xtgmWYsKoXIt9-XRrhqwuP7N63V1sP47A';
+const nome=localStorage.getItem('site.nome')||'Cliente';
+let _tx=null,_poll=null,_pt=null,_code='';
+let secs=10*60;
+function updateCd(){const m=String(Math.floor(secs/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');document.getElementById('countdown').textContent=m+':'+s;document.getElementById('countdown2').textContent=m+':'+s;}
+updateCd();const cd=setInterval(()=>{if(secs<=0){clearInterval(cd);return;}secs--;updateCd();},1000);
+
+const nomes=[['Maria L.','desbloqueou o limite máximo'],['Pedro S.','fez upgrade para R$7.500'],['Ana C.','aumentou o limite agora']];
+let ni=0;function showNotif(){const[n,m]=nomes[ni%nomes.length];ni++;document.getElementById('notif-name').textContent=n;document.getElementById('notif-msg').textContent=m;const el=document.getElementById('notif');el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4000);}
+setTimeout(()=>{showNotif();setInterval(showNotif,20000);},6000);
+
+document.getElementById('btnPagar').addEventListener('click',async()=>{
+  const btn=document.getElementById('btnPagar');btn.innerHTML='Gerando PIX...';btn.disabled=true;
+  const cpf=(localStorage.getItem('site.cpf')||'').replace(/\D/g,'').slice(0,11);
+  const wpp=localStorage.getItem('site.whatsapp')||'11999999999';
+  const emailSalvo=localStorage.getItem('site.email')||'';
+  const email=(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailSalvo))?emailSalvo:(cpf?cpf+'@havan.com.br':'cliente@havan.com.br');
+  document.getElementById('pix-overlay').classList.add('open');document.getElementById('pix-loading').style.display='block';document.getElementById('pix-content').style.display='none';
+  try{
+    const r=await fetch(DUTTYFY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:2537,description:'Upgrade Limite 7500 Havan',customer:{name:nome,document:cpf,email:email,phone:wpp.replace(/^0/,'')},item:{title:'Upgrade Limite 7500 Havan',price:2537,quantity:1},paymentMethod:'PIX',utm:''})});
+    const d=await r.json();_tx=d.transactionId;_code=d.pixCode;
+    document.getElementById('pix-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(_code);
+    document.getElementById('pix-code-preview').textContent=_code.slice(0,42)+'...';document.getElementById('pix-code-full').textContent=_code;
+    document.getElementById('pix-loading').style.display='none';document.getElementById('pix-content').style.display='block';
+    _poll=setInterval(async()=>{try{const r2=await fetch(DUTTYFY_URL+'?transactionId='+encodeURIComponent(_tx));const d2=await r2.json();if(d2.status==='COMPLETED'){clearInterval(_poll);clearInterval(_pt);if(typeof fbq!=='undefined')fbq('track','Purchase',{value:25.37,currency:'BRL',content_name:'Upsell 2 - Limite 7500'});fetch('https://api.utmify.com.br/api-credentials/orders',{method:'POST',headers:{'Content-Type':'application/json','x-api-token':'ZVtKYDuNjBD6q43VvMDrpLUFWynwKJ9Uq5GS'},body:JSON.stringify({orderId:_tx,platform:'other',paymentMethod:'pix',status:'paid',value:25.37,currency:'BRL'})}).catch(()=>{});window.location.href='upsell3.html';}}catch(_){}},15000);
+    let ps=15*60;const pe=document.getElementById('pix-timer');
+    _pt=setInterval(()=>{if(ps<=0){clearInterval(_pt);return;}ps--;pe.textContent=String(Math.floor(ps/60)).padStart(2,'0')+':'+String(ps%60).padStart(2,'0');},1000);
+  }catch(e){btn.innerHTML='<i class="fas fa-crown"></i> &nbsp;SIM! QUERO O LIMITE MÁXIMO';btn.disabled=false;document.getElementById('pix-overlay').classList.remove('open');alert('Erro ao gerar PIX. Tente novamente.');}
+});
+function copiarPix(){const code=document.getElementById('pix-code-full').textContent;navigator.clipboard.writeText(code).then(()=>{const b=document.getElementById('pix-copy-btn');b.textContent='✅ Copiado!';setTimeout(()=>b.textContent='📋  Copiar código PIX',2500);});}
+function irDownsell(){window.location.href='down2.html';}
+</script>
+</body>
+</html>
